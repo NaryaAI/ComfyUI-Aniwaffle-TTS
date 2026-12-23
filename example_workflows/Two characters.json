@@ -1,0 +1,352 @@
+{
+  "id": "32d2f111-6817-4bfb-b3af-b42ceb3f0e86",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "AniwaffleTextToSpeech",
+      "pos": [
+        60,
+        60
+      ],
+      "size": [
+        420,
+        330
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AniwaffleTextToSpeech"
+      },
+      "inputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "voice",
+          "name": "voice",
+          "type": "COMBO",
+          "widget": {
+            "name": "voice"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sample_rate",
+          "name": "sample_rate",
+          "type": "COMBO",
+          "widget": {
+            "name": "sample_rate"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "<surprised>えっ、もうこんな時間！？</surprised> <happy>ごめんね、すぐ準備する！</happy>",
+        "Miharu",
+        "Waffle Mono",
+        0,
+        "fixed",
+        "24000"
+      ],
+      "widgets_values_named": {
+        "text": "<surprised>えっ、もうこんな時間！？</surprised> <happy>ごめんね、すぐ準備する！</happy>",
+        "voice": "Miharu",
+        "model": "Waffle Mono",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "sample_rate": "24000"
+      }
+    },
+    {
+      "id": 2,
+      "type": "AniwaffleTextToSpeech",
+      "pos": [
+        60,
+        460
+      ],
+      "size": [
+        420,
+        330
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AniwaffleTextToSpeech"
+      },
+      "inputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "voice",
+          "name": "voice",
+          "type": "COMBO",
+          "widget": {
+            "name": "voice"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sample_rate",
+          "name": "sample_rate",
+          "type": "COMBO",
+          "widget": {
+            "name": "sample_rate"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "[sighing] だから言ったのに。<happy>ほら、いっしょに行こう。</happy>",
+        "Shiho",
+        "Waffle Mono",
+        0,
+        "fixed",
+        "24000"
+      ],
+      "widgets_values_named": {
+        "text": "[sighing] だから言ったのに。<happy>ほら、いっしょに行こう。</happy>",
+        "voice": "Shiho",
+        "model": "Waffle Mono",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "sample_rate": "24000"
+      }
+    },
+    {
+      "id": 3,
+      "type": "AudioConcat",
+      "pos": [
+        560,
+        260
+      ],
+      "size": [
+        300,
+        130
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AudioConcat"
+      },
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 1
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "localized_name": "direction",
+          "name": "direction",
+          "type": "COMBO",
+          "widget": {
+            "name": "direction"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "after"
+      ],
+      "widgets_values_named": {
+        "direction": "after"
+      }
+    },
+    {
+      "id": 4,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        930,
+        260
+      ],
+      "size": [
+        340,
+        210
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "audio/aniwaffle-dialogue",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/aniwaffle-dialogue",
+        "format": "flac"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "AUDIO"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "AUDIO"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.2209302325581395,
+      "offset": [
+        93.33333333333337,
+        142.1904761904762
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,25 @@
+[project]
+name = "aniwaffle-tts"
+version = "0.1.0"
+description = "Anime-style Japanese and English character voices with emotion, whisper, laughter and stereo position tags. Uses the Aniwaffle API with your own key."
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [] # aiohttp, requests, numpy and torch come with ComfyUI
+classifiers = ["Operating System :: OS Independent"]
+
+[project.urls]
+Repository = "https://github.com/NaryaAI/ComfyUI-Aniwaffle-TTS"
+Documentation = "https://github.com/NaryaAI/ComfyUI-Aniwaffle-TTS#readme"
+"Bug Tracker" = "https://github.com/NaryaAI/ComfyUI-Aniwaffle-TTS/issues"
+
+[tool.comfy]
+PublisherId = "aniwaffle"
+DisplayName = "Aniwaffle TTS"
+Icon = "https://raw.githubusercontent.com/NaryaAI/ComfyUI-Aniwaffle-TTS/main/docs/icon.png"
+requires-comfyui = ">=0.16.0"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["N999"] # ComfyUI names the module after the folder

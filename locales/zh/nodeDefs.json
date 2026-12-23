@@ -1,0 +1,29 @@
+{
+  "AniwaffleTextToSpeech": {
+    "display_name": "Aniwaffle 语音合成",
+    "description": "用动漫风格的角色声音朗读文本。在文本中写标签可以指定情绪和说话方式，例如 <happy>…</happy>、<whispering>…</whispering> 和 [laughing]。使用你的 Aniwaffle API 密钥（设置 > Aniwaffle）和该工作区的积分。",
+    "inputs": {
+      "text": {
+        "name": "文本",
+        "tooltip": "要朗读的文本，支持日语和英语。情绪和说话方式用成对标签包住文字：<happy>太好了！</happy>。声音单独写：[laughing]。使用 Waffle Stereo 时，可以用 <left:near>…</left:near> 指定声音的位置。免费版每次最多 500 个字符，付费版最多 20,000 个。"
+      },
+      "voice": {
+        "name": "声音",
+        "tooltip": "先列出内置声音，再列出工作区自己的声音。按 R 刷新列表。带 (non-commercial) 的声音生成的音频不能商用。"
+      },
+      "model": {
+        "name": "模型",
+        "tooltip": "Mono：表现力最强。Mono Flash：积分是 Mono 的一半，情绪较含蓄。Stereo：双声道，支持位置标签；免费版和 Starter 只有少量试用次数。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "想换一条录音时改这个值。它不会发送给 Aniwaffle，所以相同的种子不会生成相同的声音。内容没有变化时，ComfyUI 会沿用上一次的结果，不消耗积分。"
+      },
+      "sample_rate": {
+        "name": "采样率",
+        "tooltip": "免费版和 Starter 只支持 24000。"
+      }
+    },
+    "outputs": { "0": { "name": "音频" } }
+  }
+}

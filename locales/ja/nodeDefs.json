@@ -1,0 +1,29 @@
+{
+  "AniwaffleTextToSpeech": {
+    "display_name": "Aniwaffle 音声合成",
+    "description": "テキストをアニメ調のキャラクターボイスで読み上げます。<happy>…</happy>、<whispering>…</whispering>、[laughing] などのタグをテキストに書くと、感情や話し方を指定できます。Aniwaffle の API キー（設定 > Aniwaffle）と、そのワークスペースのクレジットを使います。",
+    "inputs": {
+      "text": {
+        "name": "テキスト",
+        "tooltip": "読み上げるテキスト。感情と話し方は <happy>やった！</happy> のように囲みます。[laughing] などの音は単独で書きます。Waffle Stereo では <left:near>…</left:near> で声の位置を指定できます。Free プランは 500 文字、有料プランは 20,000 文字まで。"
+      },
+      "voice": {
+        "name": "ボイス",
+        "tooltip": "内蔵ボイスに続けて、ワークスペースのボイスが並びます。R キーで一覧を更新します。(non-commercial) と付いたボイスの音声は商用利用できません。"
+      },
+      "model": {
+        "name": "モデル",
+        "tooltip": "Mono：いちばん表情豊か。Mono Flash：クレジットは Mono の半分で、感情は控えめ。Stereo：2 チャンネルで、位置タグが使えます（Free と Starter は体験回数に上限あり）。"
+      },
+      "seed": {
+        "name": "シード",
+        "tooltip": "別のテイクがほしいときに変更します。Aniwaffle には送信されないため、同じ値でも同じ音声は再現されません。何も変更しなければ ComfyUI が前回の音声を使うので、クレジットは消費されません。"
+      },
+      "sample_rate": {
+        "name": "サンプルレート",
+        "tooltip": "Free と Starter プランは 24000 のみ対応しています。"
+      }
+    },
+    "outputs": { "0": { "name": "音声" } }
+  }
+}
