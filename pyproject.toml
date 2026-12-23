@@ -1,6 +1,6 @@
 [project]
 name = "aniwaffle-tts"
-version = "0.1.0"
+version = "0.1.1"
 description = "Anime-style Japanese and English character voices with emotion, whisper, laughter and stereo position tags. Uses the Aniwaffle API with your own key."
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
