@@ -20,6 +20,8 @@ Also `sighing`, `gasping`, `sniffing`, `groaning`, `crying`, `coughing`.
 **Position**, around the words, with Waffle Stereo only: `<left:near>ねえ。</left:near>`
 Also `left:far`, `right:near`, `right:far`, `center`.
 
+**Adult tags**: `<aroused>` (emotion), `[panting]` and `[licking]` (sounds). They need a paid plan (Starter includes a few trials) and [adult audio](https://aniwaffle.com/docs/authentication#adult-audio) enabled in your workspace settings.
+
 Close every paired tag, and nest them in this order: position, emotion, delivery. For example, `<left:near><happy><whispering>...</whispering></happy></left:near>`. To speak a literal `[` or `<`, write `\[` or `\<`.
 
 ## Inputs

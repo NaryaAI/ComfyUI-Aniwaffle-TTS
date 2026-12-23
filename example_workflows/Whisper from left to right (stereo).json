@@ -1,5 +1,5 @@
 {
-  "id": "8c4cae02-e922-40fa-a793-bcff3191dbb4",
+  "id": "830b1e37-a107-4611-bcbf-9de561774b2c",
   "revision": 0,
   "last_node_id": 2,
   "last_link_id": 1,
@@ -97,43 +97,27 @@
     },
     {
       "id": 2,
-      "type": "SaveAudioAdvanced",
+      "type": "PreviewAudio",
       "pos": [
         560,
         60
       ],
       "size": [
         340,
-        210
+        130
       ],
       "flags": {},
       "order": 1,
       "mode": 0,
-      "properties": {},
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
       "inputs": [
         {
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
           "link": 1
-        },
-        {
-          "localized_name": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "format",
-          "name": "format",
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "format"
-          },
-          "link": null
         },
         {
           "localized_name": "audioUI",
@@ -153,14 +137,8 @@
           "links": null
         }
       ],
-      "widgets_values": [
-        "audio/aniwaffle-stereo",
-        "flac"
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "audio/aniwaffle-stereo",
-        "format": "flac"
-      }
+      "widgets_values": [],
+      "widgets_values_named": {}
     }
   ],
   "links": [
@@ -177,9 +155,9 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.8269230769230769,
+      "scale": 0.9,
       "offset": [
-        181.51162790697674,
+        416,
         110
       ]
     }

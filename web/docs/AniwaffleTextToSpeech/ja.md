@@ -20,6 +20,8 @@
 **位置**（セリフを囲む。Waffle Stereo のみ）：`<left:near>ねえ。</left:near>`
 ほかに `left:far`、`right:near`、`right:far`、`center`。
 
+**成人向けタグ**：`<aroused>`（感情）、`[panting]` と `[licking]`（音）。有料プラン（Starter は体験回数に上限あり）で、ワークスペース設定の[成人向け音声](https://aniwaffle.com/docs/ja/authentication#adult-audio)を有効にすると使えます。
+
 囲むタグは必ず閉じ、外側から位置、感情、話し方の順に入れ子にします。例：`<left:near><happy><whispering>…</whispering></happy></left:near>`。`[` や `<` をそのまま読ませるには、`\[`、`\<` と書きます。
 
 ## 入力

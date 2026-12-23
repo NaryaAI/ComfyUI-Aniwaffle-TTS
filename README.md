@@ -46,12 +46,14 @@ ComfyUI keeps the last result. Running a workflow again spends credits only for 
 <happy>おかえり！</happy> [laughing] <whispering>ずっと待ってたんだよ。</whispering>
 ```
 
-- Emotions wrap the words: `<happy>`, `<sad>`, `<angry>`, `<afraid>`, `<disgusted>`, `<surprised>`, `<embarrassed>`.
+- Emotions wrap the words: `<happy>`, `<sad>`, `<angry>`, `<afraid>`, `<disgusted>`, `<surprised>`, `<embarrassed>`, `<aroused>`*.
 - Delivery wraps the words: `<whispering>`, `<shouting>`.
-- Sounds stand alone: `[sighing]`, `[gasping]`, `[sniffing]`, `[laughing]`, `[groaning]`, `[crying]`, `[coughing]`.
+- Sounds stand alone: `[sighing]`, `[gasping]`, `[sniffing]`, `[laughing]`, `[groaning]`, `[crying]`, `[coughing]`, `[panting]`*, `[licking]`*.
 - Positions wrap the words, with Waffle Stereo only: `<center>`, `<left:near>`, `<left:far>`, `<right:near>`, `<right:far>`.
 
 Nest them in this order: position, emotion, delivery. See the [tag guide](https://aniwaffle.com/docs/emotion-tags).
+
+\* Adult tags. They need a paid plan (Starter includes a few trials) and [adult audio](https://aniwaffle.com/docs/authentication#adult-audio) enabled in the workspace settings.
 
 ### Commercial use
 
