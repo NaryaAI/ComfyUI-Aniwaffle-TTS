@@ -27,7 +27,7 @@ Close every paired tag, and nest them in this order: position, emotion, delivery
 - **voice**: built-in voices, then your workspace's own. Press **R** to refresh the list after you add one.
 - **model**: *Waffle Mono* is the most expressive. *Waffle Mono Flash* uses half the credits and has subtler emotion. *Waffle Stereo* has two channels and position tags; Free and Starter plans include a few trials.
 - **seed**: change it to get another take. It is not sent to Aniwaffle, so the same seed does not reproduce a take.
-- **sample_rate** (advanced): Free and Starter plans support 24000 only.
+- **sample_rate** (advanced): 24000, 44100 or 48000 Hz. 48000 gives the highest quality.
 
 ## Credits
 

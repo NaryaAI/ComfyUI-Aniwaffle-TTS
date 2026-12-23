@@ -71,7 +71,7 @@ class AniwaffleTextToSpeech(io.ComfyNode):
                     options=["24000", "44100", "48000"],
                     default="24000",
                     advanced=True,
-                    tooltip="Free and Starter plans support 24000 only.",
+                    tooltip="In Hz. 48000 gives the highest quality.",
                 ),
             ],
             outputs=[io.Audio.Output()],

@@ -21,7 +21,7 @@
       },
       "sample_rate": {
         "name": "サンプルレート",
-        "tooltip": "Free と Starter プランは 24000 のみ対応しています。"
+        "tooltip": "単位は Hz です。48000 がいちばん高音質です。"
       }
     },
     "outputs": { "0": { "name": "音声" } }

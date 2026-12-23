@@ -21,7 +21,7 @@
       },
       "sample_rate": {
         "name": "采样率",
-        "tooltip": "免费版和 Starter 只支持 24000。"
+        "tooltip": "单位是 Hz，48000 音质最好。"
       }
     },
     "outputs": { "0": { "name": "音频" } }

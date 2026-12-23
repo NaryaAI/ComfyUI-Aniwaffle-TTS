@@ -36,7 +36,7 @@ Add **Aniwaffle Text to Speech** (under `audio/Aniwaffle`), or open one of the e
 | `voice` | Built-in voices, then your workspace's own. Press **R** to refresh the list. |
 | `model` | **Waffle Mono**: the most expressive. **Waffle Mono Flash**: half the credits, subtler emotion. **Waffle Stereo**: two channels and position tags. |
 | `seed` | Change it to get another take. It is not sent to Aniwaffle, so the same seed does not reproduce a take. |
-| `sample_rate` | An advanced input. Free and Starter plans support 24000 only. |
+| `sample_rate` | An advanced input: 24000, 44100 or 48000. |
 
 ComfyUI keeps the last result. Running a workflow again spends credits only for the Aniwaffle nodes you changed, so give each line of a dialogue its own node and join them with **Concatenate Audio**.
 
@@ -69,7 +69,6 @@ Audio from a voice marked **(non-commercial)** in the menu is not for commercial
 | --- | --- |
 | The node says there is no API key | Add one in **Settings > Aniwaffle**. |
 | A new voice is missing from the list | Press **R** in ComfyUI. |
-| "Select pcm_24000 for this plan" | Set `sample_rate` to 24000 under the advanced inputs. |
 | "... is not a Waffle tag" | Fix the tag, or write `\[` or `\<` to speak the character itself. |
 | Cancel reacts only after the current line is finished | This is a bug in ComfyUI 0.48 and 0.49 ([fix in progress](https://github.com/Comfy-Org/ComfyUI/pull/18547)). |
 
