@@ -46,14 +46,12 @@ ComfyUI は前回の結果を保持します。再実行でクレジットを使
 <happy>おかえり！</happy> [laughing] <whispering>ずっと待ってたんだよ。</whispering>
 ```
 
-- 感情（セリフを囲む）：`<happy>`、`<sad>`、`<angry>`、`<afraid>`、`<disgusted>`、`<surprised>`、`<embarrassed>`、`<aroused>`※
+- 感情（セリフを囲む）：`<happy>`、`<sad>`、`<angry>`、`<afraid>`、`<disgusted>`、`<surprised>`、`<embarrassed>`
 - 話し方（セリフを囲む）：`<whispering>`、`<shouting>`
-- 音（単独で書く）：`[sighing]`、`[gasping]`、`[sniffing]`、`[laughing]`、`[groaning]`、`[crying]`、`[coughing]`、`[panting]`※、`[licking]`※
+- 音（単独で書く）：`[sighing]`、`[gasping]`、`[sniffing]`、`[laughing]`、`[groaning]`、`[crying]`、`[coughing]`
 - 位置（セリフを囲む。Waffle Stereo のみ）：`<center>`、`<left:near>`、`<left:far>`、`<right:near>`、`<right:far>`
 
 外側から位置、感情、話し方の順に入れ子にします。詳しくは[タグのガイド](https://aniwaffle.com/docs/ja/emotion-tags)をご覧ください。
-
-※ 成人向けタグです。有料プラン（Starter は体験回数に上限あり）で、ワークスペース設定の[成人向け音声](https://aniwaffle.com/docs/ja/authentication#adult-audio)を有効にすると使えます。
 
 ### 商用利用
 
