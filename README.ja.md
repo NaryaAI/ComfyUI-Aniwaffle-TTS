@@ -2,7 +2,7 @@
 
 [English](README.md) · 日本語
 
-[Aniwaffle](https://aniwaffle.com) の API を使って、ComfyUI のワークフローでアニメ調のキャラクターボイスを生成するカスタムノードです。日本語と英語に対応しています。1 つのノードでテキストを ComfyUI の音声に変換し、プレビューや保存のほか、リップシンクや動画のノードにもつなげます。テキストにタグを書くと、感情、ささやき、笑い声、ステレオでの声の位置を指定できます。
+[Aniwaffle](https://aniwaffle.com?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-ja) の API を使って、ComfyUI のワークフローでアニメ調のキャラクターボイスを生成するカスタムノードです。日本語と英語に対応しています。1 つのノードでテキストを ComfyUI の音声に変換し、プレビューや保存のほか、リップシンクや動画のノードにもつなげます。テキストにタグを書くと、感情、ささやき、笑い声、ステレオでの声の位置を指定できます。
 
 ![2 人の会話：2 つの Aniwaffle ノードを Concatenate Audio でつないだワークフロー](docs/two-characters.jpg)
 
@@ -21,7 +21,7 @@ ComfyUI を再起動してください。Python パッケージの追加は不�
 
 ## API キーを登録する
 
-1. Aniwaffle で [API キーを作成](https://aniwaffle.com/app/keys)します。
+1. Aniwaffle で [API キーを作成](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-ja)します。
 2. ComfyUI の **設定 > Aniwaffle** にキーを貼り付け、**Save** を押します。キーを確認したあと、ワークスペースのボイスが読み込まれます。
 
 ComfyUI を起動する前に環境変数 `ANIWAFFLE_API_KEY` を設定する方法もあります。その場合は、保存済みのキーより優先されます。
@@ -51,11 +51,11 @@ ComfyUI は前回の結果を保持します。再実行でクレジットを使
 - 音（単独で書く）：`[sighing]`、`[gasping]`、`[sniffing]`、`[laughing]`、`[groaning]`、`[crying]`、`[coughing]`
 - 位置（セリフを囲む。Waffle Stereo のみ）：`<center>`、`<left:near>`、`<left:far>`、`<right:near>`、`<right:far>`
 
-外側から位置、感情、話し方の順に入れ子にします。詳しくは[タグのガイド](https://aniwaffle.com/docs/ja/emotion-tags)をご覧ください。
+外側から位置、感情、話し方の順に入れ子にします。詳しくは[タグのガイド](https://aniwaffle.com/docs/ja/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-ja)をご覧ください。
 
 ### 商用利用
 
-一覧で **(non-commercial)** と付いたボイスの音声は商用利用できません。内蔵ボイスのうち Kohana、Miharu、Shiho は、有料プランで商用利用できます。Free プランは個人利用のみです。詳しくは[料金と利用上限](https://aniwaffle.com/docs/ja/api-reference#billing)をご覧ください。
+一覧で **(non-commercial)** と付いたボイスの音声は商用利用できません。内蔵ボイスのうち Kohana、Miharu、Shiho は、有料プランで商用利用できます。Free プランは個人利用のみです。詳しくは[料金と利用上限](https://aniwaffle.com/docs/ja/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-ja#billing)をご覧ください。
 
 ## キーとテキストの扱い
 

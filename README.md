@@ -2,7 +2,7 @@
 
 English · [日本語](README.ja.md)
 
-Anime-style Japanese and English character voices for your ComfyUI workflows, from the [Aniwaffle](https://aniwaffle.com) API. One node turns text into ComfyUI audio that you can preview, save, or send to lip-sync and video nodes. Tags in the text direct the performance: emotions, whispers, laughter, and the voice's position in stereo.
+Anime-style Japanese and English character voices for your ComfyUI workflows, from the [Aniwaffle](https://aniwaffle.com?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-en) API. One node turns text into ComfyUI audio that you can preview, save, or send to lip-sync and video nodes. Tags in the text direct the performance: emotions, whispers, laughter, and the voice's position in stereo.
 
 ![Two characters talking: two Aniwaffle nodes joined with Concatenate Audio](docs/two-characters.jpg)
 
@@ -21,7 +21,7 @@ Restart ComfyUI. There are no Python packages to install. Requires ComfyUI 0.16.
 
 ## Add your API key
 
-1. [Create an API key](https://aniwaffle.com/app/keys) in Aniwaffle.
+1. [Create an API key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-en) in Aniwaffle.
 2. In ComfyUI, open **Settings > Aniwaffle**, paste the key and select **Save**. ComfyUI checks the key and loads your workspace's voices.
 
 You can set the `ANIWAFFLE_API_KEY` environment variable before starting ComfyUI instead. It takes priority over a saved key.
@@ -51,11 +51,11 @@ ComfyUI keeps the last result. Running a workflow again spends credits only for 
 - Sounds stand alone: `[sighing]`, `[gasping]`, `[sniffing]`, `[laughing]`, `[groaning]`, `[crying]`, `[coughing]`.
 - Positions wrap the words, with Waffle Stereo only: `<center>`, `<left:near>`, `<left:far>`, `<right:near>`, `<right:far>`.
 
-Nest them in this order: position, emotion, delivery. See the [tag guide](https://aniwaffle.com/docs/emotion-tags).
+Nest them in this order: position, emotion, delivery. See the [tag guide](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-en).
 
 ### Commercial use
 
-Audio from a voice marked **(non-commercial)** in the menu is not for commercial use. Among the built-in voices, Kohana, Miharu and Shiho allow it on a paid plan. The Free plan is for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference#billing).
+Audio from a voice marked **(non-commercial)** in the menu is not for commercial use. Among the built-in voices, Kohana, Miharu and Shiho allow it on a paid plan. The Free plan is for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-en#billing).
 
 ## Your key and your text
 
