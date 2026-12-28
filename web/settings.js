@@ -1,7 +1,7 @@
 import { api } from "../../scripts/api.js";
 import { app } from "../../scripts/app.js";
 
-const KEYS_URL = "https://aniwaffle.com/app/keys";
+const KEYS_URL = "https://aniwaffle.com/app/keys?utm_source=comfyui&utm_medium=referral&utm_campaign=integration-comfyui-app";
 
 function keySetting() {
   const root = document.createElement("div");

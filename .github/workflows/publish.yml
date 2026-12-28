@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Attribute links in the Registry copy of the README
+        run: |
+          sed -i 's/utm_source=github&utm_medium=referral&utm_campaign=integration-comfyui-/utm_source=comfyui\&utm_medium=referral\&utm_campaign=integration-comfyui-/g' README.md README.ja.md
       - uses: Comfy-Org/publish-node-action@main
         with:
+          skip_checkout: "true"
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}

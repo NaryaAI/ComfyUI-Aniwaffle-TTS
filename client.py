@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 import uuid
 from dataclasses import dataclass
+from pathlib import Path
 
 import aiohttp
 import requests
 
-BASE_URL = "https://aniwaffle.com"
-KEYS_URL = "https://aniwaffle.com/app/keys"
+_OFFICIAL_URL = "https://aniwaffle.com"
+BASE_URL = _OFFICIAL_URL
+KEYS_URL = "https://aniwaffle.com/app/keys?utm_source=comfyui&utm_medium=referral&utm_campaign=integration-comfyui-app"
 USER_AGENT = "ComfyUI-Aniwaffle-TTS"
 
 # One request holds its connection until all of the audio exists (about a tenth of its length), so
@@ -22,6 +25,22 @@ JOB_POLL_SECONDS = 2.0
 # How long to keep retrying a busy or unreachable service before giving up.
 RETRY_SECONDS = 180.0
 FIRST_PAUSE_SECONDS = 1.0
+
+
+def _client_marker(manifest: Path) -> str | None:
+    """Read only the version line we ship. Python 3.10 has no built-in TOML reader."""
+    try:
+        text = manifest.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return None
+    project = text.partition("[project]")[2].partition("\n[")[0]
+    version = re.search(r'^version = "([0-9]+\.[0-9]+\.[0-9]+)"$', project, re.MULTILINE)
+    if version and len(version[1]) <= 40:
+        return f"comfyui/{version[1]}"
+    return None
+
+
+CLIENT = _client_marker(Path(__file__).with_name("pyproject.toml"))
 
 
 class AniwaffleError(Exception):
@@ -77,11 +96,18 @@ async def synthesize(key: str, text: str, voice_id: str, model: str, sample_rate
 
 async def _send(session: aiohttp.ClientSession, method: str, path: str, body: dict | None = None):
     """One API call, retried while the service is busy or unreachable. Returns (body, headers)."""
+    # Identify only synthesis submissions. Session headers also go to polling and downloads.
+    headers = {}
+    url = BASE_URL + path
+    if CLIENT and method == "POST" and url in (f"{_OFFICIAL_URL}/v1/tts", f"{_OFFICIAL_URL}/v1/tts/jobs"):
+        headers["X-Aniwaffle-Client"] = CLIENT
     give_up = time.monotonic() + RETRY_SECONDS
     pause = FIRST_PAUSE_SECONDS
     while True:
         try:
-            async with session.request(method, BASE_URL + path, json=body, allow_redirects=False) as response:
+            async with session.request(
+                method, url, json=body, headers=headers, allow_redirects=False
+            ) as response:
                 content = await response.read()
                 if 200 <= response.status < 300:
                     return content, response.headers
