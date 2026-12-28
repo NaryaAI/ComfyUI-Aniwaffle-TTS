@@ -61,7 +61,9 @@ Audio from a voice marked **(non-commercial)** in the menu is not for commercial
 
 - The key is never part of a workflow, so it is not saved in workflow files or in the metadata of images, videos and audio.
 - A key saved in Settings is stored as plain text in ComfyUI's `user/__aniwaffle` folder, which ComfyUI does not serve over HTTP. The settings page can replace or remove the key but never shows it. Everyone who can open your ComfyUI can generate speech with it.
-- The node sends the text, the voice ID, the model, the audio format and your key to `aniwaffle.com`. It contacts no other server and collects no usage data. Aniwaffle can keep generated audio in your workspace's history.
+- The node sends the text, the voice ID, the model, the audio format and your key to `aniwaffle.com`. Aniwaffle can keep generated audio in your workspace's history.
+- When you request speech, the node includes its name and version in the `X-Aniwaffle-Client` header (for example, `comfyui/0.1.3`). Aniwaffle uses it to measure use of this integration. The header adds no personal identifier. Your API key still identifies your workspace. Voice lookups, status checks and downloads omit this header.
+- Links to Aniwaffle include referral tags to measure signups. The node sends no separate analytics request.
 
 ## Troubleshooting
 

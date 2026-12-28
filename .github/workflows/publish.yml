@@ -1,13 +1,60 @@
 name: Publish to the Comfy Registry
+
 on:
   workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Full reviewed commit on main
+        type: string
+        required: true
+
 permissions:
   contents: read
+
+concurrency:
+  group: comfy-registry
+  cancel-in-progress: false
+
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'NaryaAI/ComfyUI-Aniwaffle-TTS' &&
+      github.ref == 'refs/heads/main' &&
+      github.sha == inputs.reviewed_sha &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      REVIEWED_SHA: ${{ inputs.reviewed_sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: Comfy-Org/publish-node-action@main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify the checked out revision before running repository code
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11.18'
+          check-latest: false
+      - name: Build and verify the reviewed ZIP and check Registry availability
+        run: python -I -S -B .github/publish.py prepare
+      - name: Verify main has not moved
+        shell: bash
+        run: |
+          current="$(git ls-remote --exit-code https://github.com/NaryaAI/ComfyUI-Aniwaffle-TTS.git refs/heads/main)"
+          test "${current%%[[:space:]]*}" = "$REVIEWED_SHA"
+          test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Upload the verified ZIP once
+        env:
+          REGISTRY_ACCESS_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+        run: exec python -I -S -B .github/publish.py publish

@@ -2,7 +2,7 @@
 
 Speaks Japanese or English text in an anime-style character voice. Connect the output to **Preview Audio**, **Save Audio**, or any node that takes audio, such as a lip-sync or video node.
 
-Add your API key first: **Settings > Aniwaffle**. Create one at [aniwaffle.com/app/keys](https://aniwaffle.com/app/keys).
+Add your API key first: **Settings > Aniwaffle**. Create one at [aniwaffle.com/app/keys](https://aniwaffle.com/app/keys?utm_source=comfyui&utm_medium=referral&utm_campaign=integration-comfyui-en).
 
 ## Tags
 

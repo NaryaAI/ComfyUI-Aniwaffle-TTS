@@ -84,3 +84,96 @@ def test_key_is_not_sent_to_a_redirect_target(api):
     with pytest.raises(AniwaffleError, match="307"):
         speak()
     assert len(api.requests) == 1
+
+
+def test_version_is_read_from_this_node_pack(tmp_path, monkeypatch, api):
+    from pack import client
+
+    path = tmp_path / "pyproject.toml"
+    assert client._client_marker(path) is None
+    path.write_text('[project]\nversion = "1.2.10"\n[tool.other]\nversion = "9.9.9"\n')
+    assert client._client_marker(path) == "comfyui/1.2.10"
+    path.write_text('[project]\nversion = "invalid value"\n[tool.other]\nversion = "9.9.9"\n')
+    assert client._client_marker(path) is None
+    monkeypatch.setattr(client, "CLIENT", None)
+    monkeypatch.setattr(client, "_OFFICIAL_URL", api.url)
+    api.replies = [(200, PCM, b"\0\0")]
+    speak()
+    assert "X-Aniwaffle-Client" not in api.requests[0][2]
+
+
+def test_client_version_only_on_official_synthesis_submissions(api, monkeypatch):
+    from pathlib import Path
+
+    from pack import client
+
+    root = Path(client.__file__).parent
+    version = "0.1.3"
+    assert f'version = "{version}"' in (root / "pyproject.toml").read_text().splitlines()
+    monkeypatch.setattr(client, "_OFFICIAL_URL", api.url)
+    api.replies = [
+        (200, {}, b'{"voices": []}'), (200, PCM, b"\0\0"),
+        (202, {}, job("queued")), (200, {}, job("completed")), (200, PCM, b"\0\0")]
+    assert client.list_voices("secret") == []
+    speak()
+    speak("a" * 1001)
+    assert len(api.requests) == 5
+    identified = [(m, p) for m, p, h, _ in api.requests if "X-Aniwaffle-Client" in h]
+    assert identified == [("POST", "/v1/tts"), ("POST", "/v1/tts/jobs")]
+    for method, path, headers, _ in api.requests:
+        if method == "POST":
+            assert headers["X-Aniwaffle-Client"] == f"comfyui/{version}"
+        else:
+            assert "X-Aniwaffle-Client" not in headers
+        assert headers["Authorization"] == "Bearer secret"
+        assert headers["User-Agent"] == client.USER_AGENT
+        assert "?" not in path
+    assert client.KEYS_URL in (root / "web/settings.js").read_text(encoding="utf-8")
+
+
+def test_no_marker_on_other_hosts_or_following_redirects(api):
+    api.replies = [(200, PCM, b"\0\0"), (302, {"Location": api.url + "/elsewhere"}, b"")]
+    speak()
+    with pytest.raises(AniwaffleError):
+        speak()
+    assert len(api.requests) == 2
+    assert all("X-Aniwaffle-Client" not in request[2] for request in api.requests)
+
+
+def test_no_client_marker_on_custom_host_including_long_text(api):
+    from pack import client
+
+    api.replies = [
+        (200, {}, b'{"voices": []}'), (200, PCM, b"\0\0"),
+        (202, {}, job("queued")), (200, {}, job("completed")), (200, PCM, b"\0\0")]
+    client.list_voices("secret")
+    speak()
+    speak("a" * 1001)
+    assert len(api.requests) == 5
+    assert all("X-Aniwaffle-Client" not in h for _, _, h, _ in api.requests)
+
+
+def test_other_post_endpoints_do_not_inherit_the_marker(api, monkeypatch):
+    import aiohttp
+    from pack import client
+
+    monkeypatch.setattr(client, "_OFFICIAL_URL", api.url)
+    api.replies = [(200, {}, b"{}")]
+
+    async def call():
+        async with aiohttp.ClientSession(headers=client._headers("secret")) as session:
+            await client._send(session, "POST", "/v1/tts/jobs/j1")
+
+    asyncio.run(call())
+    assert "X-Aniwaffle-Client" not in api.requests[0][2]
+
+
+def test_submission_retry_preserves_marker_and_idempotency(api, monkeypatch):
+    from pack import client
+
+    monkeypatch.setattr(client, "_OFFICIAL_URL", api.url)
+    api.replies = [(429, {"Retry-After": "0"}, error("busy", True)), (200, PCM, b"\0\0")]
+    speak()
+    first, second = [h for _, _, h, _ in api.requests]
+    assert first["X-Aniwaffle-Client"] == second["X-Aniwaffle-Client"] == client.CLIENT
+    assert first["Idempotency-Key"] == second["Idempotency-Key"]

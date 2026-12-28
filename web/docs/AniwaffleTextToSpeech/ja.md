@@ -2,7 +2,7 @@
 
 日本語または英語のテキストを、アニメ調のキャラクターボイスで読み上げます。出力は **音声をプレビュー**、**音声を保存** のほか、リップシンクや動画など、音声を受け取るノードにつなげます。
 
-先に **設定 > Aniwaffle** で API キーを登録してください。キーは [aniwaffle.com/app/keys](https://aniwaffle.com/app/keys) で作成できます。
+先に **設定 > Aniwaffle** で API キーを登録してください。キーは [aniwaffle.com/app/keys](https://aniwaffle.com/app/keys?utm_source=comfyui&utm_medium=referral&utm_campaign=integration-comfyui-ja) で作成できます。
 
 ## タグ
 
@@ -43,4 +43,4 @@
 
 **英語**：Ellis、Indie、Julian、Poppy
 
-声は [Aniwaffle Studio](https://aniwaffle.com) の **Voices › Explore** で試聴できます。
+声は [Aniwaffle Studio](https://aniwaffle.com?utm_source=comfyui&utm_medium=referral&utm_campaign=integration-comfyui-ja) の **Voices › Explore** で試聴できます。
